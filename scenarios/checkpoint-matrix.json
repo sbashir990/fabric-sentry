@@ -1,0 +1,206 @@
+{
+  "links": [
+    {
+      "rack": "trainer-a",
+      "spine": "spine-a",
+      "domain": "domain-a",
+      "gbps": 400
+    },
+    {
+      "rack": "trainer-a",
+      "spine": "spine-b",
+      "domain": "domain-b",
+      "gbps": 400
+    },
+    {
+      "rack": "trainer-a",
+      "spine": "spine-c",
+      "domain": "domain-c",
+      "gbps": 400
+    },
+    {
+      "rack": "trainer-a",
+      "spine": "spine-d",
+      "domain": "domain-d",
+      "gbps": 400
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-a",
+      "domain": "domain-a",
+      "gbps": 400
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-b",
+      "domain": "domain-b",
+      "gbps": 400
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-c",
+      "domain": "domain-c",
+      "gbps": 400
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-d",
+      "domain": "domain-d",
+      "gbps": 400
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-a",
+      "domain": "domain-a",
+      "gbps": 400
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-b",
+      "domain": "domain-b",
+      "gbps": 400
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-c",
+      "domain": "domain-c",
+      "gbps": 400
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-d",
+      "domain": "domain-d",
+      "gbps": 200
+    }
+  ],
+  "samples": [
+    {
+      "rack": "trainer-a",
+      "spine": "spine-a",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "trainer-a",
+      "spine": "spine-b",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "trainer-a",
+      "spine": "spine-c",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "trainer-a",
+      "spine": "spine-d",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-a",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-b",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-c",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "trainer-b",
+      "spine": "spine-d",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-a",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-b",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-c",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "storage",
+      "spine": "spine-d",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    }
+  ],
+  "flows": [
+    {
+      "id": "checkpoint-29",
+      "source": "trainer-a",
+      "destination": "storage",
+      "gbps": 110
+    },
+    {
+      "id": "checkpoint-30",
+      "source": "trainer-b",
+      "destination": "storage",
+      "gbps": 110
+    },
+    {
+      "id": "checkpoint-31",
+      "source": "trainer-a",
+      "destination": "storage",
+      "gbps": 110
+    },
+    {
+      "id": "checkpoint-32",
+      "source": "trainer-b",
+      "destination": "storage",
+      "gbps": 110
+    }
+  ],
+  "candidates": [
+    "spine-a",
+    "spine-b",
+    "spine-c",
+    "spine-d"
+  ]
+}
