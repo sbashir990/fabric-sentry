@@ -41,6 +41,28 @@ flowchart LR
 - A change requires at least two healthy failure domains and enough modeled capacity for the affected rack. Under the equal-share ECMP assumption, mixed-speed links are bounded by the slowest surviving link times the number of usable paths. A 400 + 200 Gbps pair yields a 400 Gbps envelope and a 320 Gbps budget after the 20% reserve.
 - The Prometheus exposition uses three aggregate gauges for the last evaluation. A scheduled wrapper can atomically replace a textfile collector artifact and alert separately on stale publication. Rack-path identifiers stay in the JSON evidence to keep metrics cardinality bounded.
 
+## Traffic-aware maintenance planning
+
+Two training racks can each have spare uplink capacity while their checkpoint flows converge on the same storage downlink. The traffic planner models both directions of every leaf–spine link, replays each candidate drain, then removes each remaining failure domain in turn.
+
+```bash
+python3 traffic_plan.py scenarios/checkpoint-matrix.json
+```
+
+All four candidates pass immediately after the drain in the example. After a second failure, only **spine-d** keeps every flow routed and below the 80% link utilization ceiling. Draining **spine-b** and then losing **domain-a** sends 330 Gbps to a storage downlink with a 320 Gbps budget. Trainers and storage use synthetic, directional flow demands.
+
+| Candidate spine | Drain alone | Worst peak utilization after drain or contingency | Recommendation |
+| --- | --- | ---: | --- |
+| spine-d | Pass | 55% | Preferred |
+| spine-b | Pass | 82.5% | Blocked |
+| spine-a | Pass | 110% | Blocked |
+| spine-c | Pass | 110% | Blocked |
+
+- **Destination-aware paths.** A flow can use a spine only if both endpoints have healthy links to it. Source uplinks and destination downlinks have independent load ledgers, so incast is visible even when the senders have capacity.
+- **Deterministic ECMP replay.** Highest-random-weight hashing precomputes each flow’s eligible spine order. Candidate and outage checks reuse that ranking and select the first surviving spine. Stable flow identifiers give deterministic results, and unaffected flows retain their path when a spine is removed.
+- **Change selection.** A degraded baseline, stale surviving telemetry, unrouted traffic, or overload blocks admission. Candidates that pass rank by worst modeled utilization, then by displaced traffic demand. The report shows each contingency and returns exit 3 if no candidate passes.
+- **Model boundaries.** Hashing approximates resilient ECMP and does not reproduce a vendor ASIC’s bucket table. Flow demand is fixed during replay. A 110% load represents offered demand above capacity, rather than measured line-rate throughput.
+
 ## Incident runbook
 
 1. **Hold the change.** Attach the JSON decision to the change ticket and record the affected racks, surviving domains, and capacity shortfall.
@@ -61,4 +83,4 @@ Building both indexes took 46.77 ms. The benchmark measures in-memory lookup and
 
 ## Scope
 
-This is an independent lab with synthetic snapshots. BGP, forwarding probes, and ECN are modeled as input signals. The model estimates rack uplink capacity for an Ethernet fabric. Production admission would also need destination-specific path coverage, measured flow distribution, shared downstream bottlenecks, time-correlated telemetry, and validation on real devices. RoCE behavior, InfiniBand, and GPU collective throughput are outside this model.
+This is an independent lab with synthetic snapshots. BGP, forwarding probes, and ECN are modeled as input signals. The model estimates rack uplink capacity for an Ethernet fabric. Production admission would also need actual ASIC next-hop mappings, measured flow distribution, bottlenecks beyond modeled leaf–spine links, time-correlated telemetry, and validation on real devices. RoCE behavior, InfiniBand, and GPU collective throughput are outside this model.
