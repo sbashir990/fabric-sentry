@@ -1,0 +1,95 @@
+{
+  "drain": "spine-01",
+  "links": [
+    {
+      "rack": "gpu-leaf-01",
+      "spine": "spine-01",
+      "domain": "power-1",
+      "gbps": 400
+    },
+    {
+      "rack": "gpu-leaf-01",
+      "spine": "spine-02",
+      "domain": "power-2",
+      "gbps": 400
+    },
+    {
+      "rack": "gpu-leaf-01",
+      "spine": "spine-03",
+      "domain": "power-3",
+      "gbps": 200
+    },
+    {
+      "rack": "gpu-leaf-02",
+      "spine": "spine-01",
+      "domain": "power-1",
+      "gbps": 400
+    },
+    {
+      "rack": "gpu-leaf-02",
+      "spine": "spine-02",
+      "domain": "power-2",
+      "gbps": 400
+    },
+    {
+      "rack": "gpu-leaf-02",
+      "spine": "spine-03",
+      "domain": "power-3",
+      "gbps": 200
+    }
+  ],
+  "samples": [
+    {
+      "rack": "gpu-leaf-01",
+      "spine": "spine-01",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "gpu-leaf-01",
+      "spine": "spine-02",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": false,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "gpu-leaf-01",
+      "spine": "spine-03",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "gpu-leaf-02",
+      "spine": "spine-01",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "gpu-leaf-02",
+      "spine": "spine-02",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    },
+    {
+      "rack": "gpu-leaf-02",
+      "spine": "spine-03",
+      "age_seconds": 4,
+      "bgp_up": true,
+      "probe_ok": true,
+      "ecn_percent": 0.2
+    }
+  ],
+  "demand_gbps": {
+    "gpu-leaf-01": 280,
+    "gpu-leaf-02": 240
+  }
+}
